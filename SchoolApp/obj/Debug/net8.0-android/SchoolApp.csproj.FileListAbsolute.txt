@@ -30,6 +30,7 @@ C:\Users\logan\OneDrive\Desktop\SCHOOL\Maui\VS\SchoolApp\obj\Debug\net8.0-androi
 C:\Users\logan\OneDrive\Desktop\SCHOOL\Maui\VS\SchoolApp\obj\Debug\net8.0-android\mauifont.stamp
 C:\Users\logan\OneDrive\Desktop\SCHOOL\Maui\VS\SchoolApp\obj\Debug\net8.0-android\resizetizer\f\OpenSans-Regular.ttf
 C:\Users\logan\OneDrive\Desktop\SCHOOL\Maui\VS\SchoolApp\obj\Debug\net8.0-android\resizetizer\f\OpenSans-Semibold.ttf
+C:\Users\logan\OneDrive\Desktop\SCHOOL\Maui\VS\SchoolApp\obj\Debug\net8.0-android\resizetizer\r\drawable\edit.png
 C:\Users\logan\OneDrive\Desktop\SCHOOL\Maui\VS\SchoolApp\obj\Debug\net8.0-android\resizetizer\r\drawable-xxxhdpi\dotnet_bot.png
 C:\Users\logan\OneDrive\Desktop\SCHOOL\Maui\VS\SchoolApp\obj\Debug\net8.0-android\resizetizer\r\drawable-xxhdpi\dotnet_bot.png
 C:\Users\logan\OneDrive\Desktop\SCHOOL\Maui\VS\SchoolApp\obj\Debug\net8.0-android\resizetizer\r\drawable-xhdpi\dotnet_bot.png
@@ -1058,4 +1059,3 @@ C:\Users\logan\OneDrive\Desktop\SCHOOL\Maui\VS\SchoolApp\obj\Debug\net8.0-androi
 C:\Users\logan\OneDrive\Desktop\SCHOOL\Maui\VS\SchoolApp\obj\Debug\net8.0-android\stamp\_GenerateJavaStubs.stamp
 C:\Users\logan\OneDrive\Desktop\SCHOOL\Maui\VS\SchoolApp\obj\Debug\net8.0-android\stamp\_GeneratePackageManagerJava.stamp
 C:\Users\logan\OneDrive\Desktop\SCHOOL\Maui\VS\SchoolApp\obj\Debug\net8.0-android\stamp\_ResolveLibraryProjectImports.stamp
-C:\Users\logan\OneDrive\Desktop\SCHOOL\Maui\VS\SchoolApp\obj\Debug\net8.0-android\resizetizer\r\drawable\edit.png

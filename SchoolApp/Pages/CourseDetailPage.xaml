@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SchoolApp.Pages.CourseDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Course Details">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Course Name"/>
+            <Entry x:Name="NameEntry"/>
+
+            <Label Text="Start Date"/>
+            <DatePicker x:Name="StartDatePicker"/>
+
+            <Label Text="End Date"/>
+            <DatePicker x:Name="EndDatePicker"/>
+
+            <Label Text="Status"/>
+            <Picker x:Name="StatusPicker">
+                <Picker.Items>
+                    <x:String>Planned</x:String>
+                    <x:String>In Progress</x:String>
+                    <x:String>Completed</x:String>
+                    <x:String>Dropped</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Save"
+                        BackgroundColor="Green"
+                        TextColor="White"
+                        Clicked="OnSaveClicked"/>
+
+                <Button Text="Delete"
+                        BackgroundColor="Red"
+                        TextColor="White"
+                        Clicked="OnDeleteClicked"/>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

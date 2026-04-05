@@ -1,54 +1,107 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
+    x:Class="SchoolApp.MainPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    x:Class="SchoolApp.MainPage"
     Title="Home">
 
-    <VerticalStackLayout Padding="20" Spacing="15">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
 
-        <!-- 🔵 Welcome Banner -->
-        <Frame BackgroundColor="#2196F3" Padding="15" CornerRadius="10">
-            <Label 
-                Text="Welcome to Your Academic Planner"
-                TextColor="White"
-                FontSize="20"
-                HorizontalOptions="Center"/>
-        </Frame>
+            <!-- HEADER -->
+            <Frame BackgroundColor="#2196F3"
+                   CornerRadius="12"
+                   Padding="15">
+                <Label Text="Welcome to Your Academic Planner"
+                       TextColor="White"
+                       FontSize="18"
+                       HorizontalOptions="Center"/>
+            </Frame>
 
-        <!-- ➕ Add Term Button -->
-        <Button 
-            Text="Add Term"
-            Clicked="OnAddTermClicked" />
+            <!-- ADD TERM BUTTON -->
+            <Button Text="Add Term"
+                    BackgroundColor="#673AB7"
+                    TextColor="White"
+                    Clicked="OnAddTermClicked"/>
 
-        <!-- 📋 Term List -->
-        <CollectionView x:Name="TermsList"
-                SelectionMode="None">
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Frame Padding="10" Margin="10" BorderColor="Gray" CornerRadius="10">
-                        <Grid ColumnDefinitions="*,Auto">
+            <!-- TERMS LIST -->
+            <CollectionView x:Name="TermsList"
+                            SelectionMode="None">
 
-                            <!-- LEFT SIDE (Term Info) -->
-                            <VerticalStackLayout>
-                                <Label Text="{Binding Title}" FontSize="18" FontAttributes="Bold"/>
-                                <Label Text="{Binding StartDate, StringFormat='Start: {0:d}'}"/>
-                                <Label Text="{Binding EndDate, StringFormat='End: {0:d}'}"/>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+
+                        <Frame BorderColor="Gray"
+                               CornerRadius="10"
+                               Padding="12"
+                               Margin="5">
+
+                            <VerticalStackLayout Spacing="10">
+
+                                <!-- TERM HEADER + EDIT BUTTON -->
+                                <Grid ColumnDefinitions="*,Auto">
+
+                                    <!-- LEFT SIDE -->
+                                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+
+                                        <Label Text="{Binding Title}"
+                                               FontSize="16"
+                                               FontAttributes="Bold"/>
+
+                                        <Label Text="{Binding StartDate, StringFormat='Start: {0:d}'}"/>
+                                        <Label Text="{Binding EndDate, StringFormat='End: {0:d}'}"/>
+
+                                    </VerticalStackLayout>
+
+                                    <!-- RIGHT SIDE (PENCIL ICON) -->
+                                    <ImageButton Grid.Column="1"
+                                                 Source="edit.png"
+                                                 HeightRequest="40"
+                                                 WidthRequest="40"
+                                                 BackgroundColor="Transparent"
+                                                 Clicked="OnEditClicked"
+                                                 CommandParameter="{Binding .}" />
+
+                                </Grid>
+
+                                <!-- COURSES HEADER -->
+                                <Label Text="Courses:"
+                                       FontAttributes="Bold"
+                                       FontSize="14"
+                                       Margin="0,5,0,0"/>
+
+                                <!-- COURSES LIST -->
+                                <CollectionView ItemsSource="{Binding Courses}"
+                                                HeightRequest="100"
+                                                SelectionMode="None">
+
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate>
+
+                                            <Frame BackgroundColor="#EEEEEE"
+                                                   Padding="6"
+                                                   Margin="2"
+                                                   CornerRadius="6">
+
+                                                <Label Text="{Binding Name}"
+                                                       FontSize="12"/>
+
+                                            </Frame>
+
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+
+                                </CollectionView>
+
                             </VerticalStackLayout>
 
-                            <!-- RIGHT SIDE (PENCIL BUTTON) -->
-                            <ImageButton Grid.Column="1"
-                                 Source="edit.png"
-                                 WidthRequest="30"
-                                 HeightRequest="30"
-                                 Clicked="OnEditClicked"
-                                 CommandParameter="{Binding .}" />
-                        </Grid>
-                    </Frame>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+                        </Frame>
 
-    </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
 
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

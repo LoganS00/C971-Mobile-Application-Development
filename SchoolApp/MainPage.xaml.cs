@@ -28,9 +28,16 @@ public partial class MainPage : ContentPage
     private async Task LoadTerms()
     {
         Terms.Clear();
-        var terms = await _db.GetTerms(); 
+
+        var terms = await _db.GetTerms();
+
         foreach (var term in terms)
         {
+            // load courses for THIS term
+            var courses = await _db.GetCoursesByTerm(term.Id);
+
+            term.Courses = new ObservableCollection<Course>(courses);
+
             Terms.Add(term);
         }
     }
@@ -57,14 +64,11 @@ public partial class MainPage : ContentPage
     private async void OnEditClicked(object sender, EventArgs e)
     {
         var button = sender as ImageButton;
-        var term = button?.CommandParameter as Term;
+        var selectedTerm = button?.CommandParameter as Term;
 
-        if (term == null)
-        {
-            await DisplayAlert("Error", "Term not found", "OK");
+        if (selectedTerm == null)
             return;
-        }
 
-        await Shell.Current.GoToAsync($"TermDetailPage?termId={term.Id}");
+        await Shell.Current.GoToAsync($"TermDetailPage?termId={selectedTerm.Id}");
     }
 }

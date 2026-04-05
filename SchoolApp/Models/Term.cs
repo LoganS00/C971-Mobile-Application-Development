@@ -1,6 +1,10 @@
 ﻿using SQLite;
+using System.Collections.ObjectModel;
 
-namespace SchoolApp;
+namespace SchoolApp.Models;
+
+
+
 
 public class Term
 {
@@ -10,4 +14,7 @@ public class Term
     public string Title { get; set; }
     public DateTime StartDate { get; set; }
     public DateTime EndDate { get; set; }
+
+    [Ignore]
+    public ObservableCollection<Course> Courses { get; set; } = new();
 }

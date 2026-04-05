@@ -1,4 +1,7 @@
+using System.Collections.ObjectModel;
+using SchoolApp.Models;
 namespace SchoolApp.Pages;
+
 
 [QueryProperty(nameof(TermId), "termId")]
 public partial class TermDetailPage : ContentPage
@@ -7,6 +10,7 @@ public partial class TermDetailPage : ContentPage
     private LocalDBServices _db;
     private int _termId;
     private Term _term;
+    private ObservableCollection<Course> Courses = new();
 
     
     public string TermId
@@ -20,10 +24,10 @@ public partial class TermDetailPage : ContentPage
     public TermDetailPage()
     {
         InitializeComponent();
-
+        
         _db = App.Database;
 
-        
+        CoursesList.ItemsSource = Courses;
     }
 
     private async void OnSaveClicked(object sender, EventArgs e)
@@ -83,7 +87,7 @@ public partial class TermDetailPage : ContentPage
             return;
 
         await _db.DeleteTerm(_term);
-        await Shell.Current.GoToAsync("..");
+        await Shell.Current.GoToAsync("..", true);
     }
 
     protected override async void OnAppearing()
@@ -114,5 +118,27 @@ public partial class TermDetailPage : ContentPage
         TitleEntry.Text = _term.Title;
         StartDatePicker.Date = _term.StartDate;
         EndDatePicker.Date = _term.EndDate;
+
+        if (_term != null && _term.Id != 0)
+        {
+            var courses = await _db.GetCoursesByTerm(_term.Id);
+
+            Courses.Clear();
+
+            foreach (var course in courses)
+            {
+                Courses.Add(course);
+            }
+        }
+    }
+    private async void OnAddCourseClicked(object sender, EventArgs e)
+    {
+        if (Courses.Count >= 6)
+        {
+            await DisplayAlert("Limit", "Maximum 6 courses allowed.", "OK");
+            return;
+        }
+
+        await Shell.Current.GoToAsync($"CourseDetailPage?termId={_term.Id}");
     }
 }

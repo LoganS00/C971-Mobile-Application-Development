@@ -1,5 +1,5 @@
 ﻿namespace SchoolApp;
-
+using SchoolApp.Pages;
 
 public partial class App : Application
 {
@@ -16,6 +16,7 @@ public partial class App : Application
             await Database.SeedData();
         });
 
-        MainPage = new AppShell(); 
+        MainPage = new AppShell();
+        Routing.RegisterRoute("CourseDetailPage", typeof(CourseDetailPage));
     }
 }

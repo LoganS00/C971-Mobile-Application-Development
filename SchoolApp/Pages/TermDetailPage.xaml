@@ -25,12 +25,32 @@
             <!-- Start Date -->
             <Label Text="Start Date" FontAttributes="Bold"/>
             <DatePicker x:Name="StartDatePicker"
-                        BackgroundColor="#F2F2F2"/>
+            BackgroundColor="#F2F2F2"/>
+
+            <!-- Courses Section -->
+            <Label Text="Courses" FontSize="18" FontAttributes="Bold"/>
+
+            <Button Text="Add Course" Clicked="OnAddCourseClicked"/>
+
+            <CollectionView x:Name="CoursesList">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BorderColor="Gray" Padding="10" Margin="5">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Name}" FontAttributes="Bold"/>
+                                <Label Text="{Binding StartDate, StringFormat='Start: {0:d}'}"/>
+                                <Label Text="{Binding EndDate, StringFormat='End: {0:d}'}"/>
+                                <Label Text="{Binding Status}"/>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
 
             <!-- End Date -->
             <Label Text="End Date" FontAttributes="Bold"/>
             <DatePicker x:Name="EndDatePicker"
-                        BackgroundColor="#F2F2F2"/>
+            BackgroundColor="#F2F2F2"/>
 
             <!-- Buttons -->
             <HorizontalStackLayout Spacing="15">
@@ -47,6 +67,8 @@
                         HorizontalOptions="FillAndExpand"
                         Clicked="OnDeleteClicked"/>
             </HorizontalStackLayout>
+            
+            
 
         </VerticalStackLayout>
     </ScrollView>

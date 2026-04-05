@@ -46,6 +46,12 @@ build_metadata.AdditionalFiles.ManifestResourceName = SchoolApp.Pages.Assessment
 build_metadata.AdditionalFiles.TargetPath = Pages\AssessmentPage.xaml
 build_metadata.AdditionalFiles.RelativePath = Pages\AssessmentPage.xaml
 
+[C:/Users/logan/OneDrive/Desktop/SCHOOL/Maui/VS/SchoolApp/Pages/CourseDetailPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = SchoolApp.Pages.CourseDetailPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\CourseDetailPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\CourseDetailPage.xaml
+
 [C:/Users/logan/OneDrive/Desktop/SCHOOL/Maui/VS/SchoolApp/Pages/CoursePage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = SchoolApp.Pages.CoursePage.xaml

@@ -6,18 +6,21 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
+
 namespace SchoolApp
 {
     public class LocalDBServices
     {
         private const string DB_Name = "schoolapp_local_db_v4.db3";
         private readonly SQLiteAsyncConnection _connection;
+        
 
         public LocalDBServices()
         {
             _connection = new SQLiteAsyncConnection(Path.Combine(FileSystem.AppDataDirectory, DB_Name));
-
             _connection.CreateTableAsync<Term>().Wait();
+            _connection.CreateTableAsync<Course>().Wait();
+
 
         }
 
@@ -57,6 +60,7 @@ namespace SchoolApp
                 await _connection.UpdateAsync(term);
             else
                 await _connection.InsertAsync(term);
+
         }
 
         public async Task DeleteTerm(Term term)
@@ -110,6 +114,30 @@ namespace SchoolApp
                 .Where(t => t.Id == id)
                 .FirstOrDefaultAsync();
         }
+
+        public async Task<List<Course>> GetCoursesByTerm(int termId)
+        {
+            return await _connection.Table<Course>()
+                .Where(c => c.TermId == termId)
+                .ToListAsync();
+        }
+
+        public async Task CreateCourse(Course course)
+        {
+            await _connection.InsertAsync(course);
+        }
+
+        public async Task UpdateCourse(Course course)
+        {
+            await _connection.UpdateAsync(course);
+        }
+
+        public async Task DeleteCourse(Course course)
+        {
+            await _connection.DeleteAsync(course);
+        }
+
+        
 
     }
 
