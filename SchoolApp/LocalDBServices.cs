@@ -10,13 +10,14 @@ namespace SchoolApp
 {
     public class LocalDBServices
     {
-        private const string DB_Name = "schoolapp_local_db.db3";
+        private const string DB_Name = "schoolapp_local_db_v4.db3";
         private readonly SQLiteAsyncConnection _connection;
 
         public LocalDBServices()
         {
             _connection = new SQLiteAsyncConnection(Path.Combine(FileSystem.AppDataDirectory, DB_Name));
-            _connection.CreateTableAsync<Term>();
+
+            _connection.CreateTableAsync<Term>().Wait();
 
         }
 
@@ -25,9 +26,9 @@ namespace SchoolApp
             return await _connection.Table<Student>().ToListAsync();
         }
 
-        public async Task<Student> GetById(int id)
+        public async Task<Student> GetStudentById(int id)
         {
-            return await _connection.Table<Student>().Where ( x => x.Id == id).FirstOrDefaultAsync();
+            return await _connection.Table<Student>().Where(x => x.Id == id).FirstOrDefaultAsync();
         }
 
         public async Task Create(Student student)
@@ -65,38 +66,51 @@ namespace SchoolApp
 
         public async Task SeedData()
         {
-            var terms = await _connection.Table<Term>().ToListAsync();
+            var count = await _connection.Table<Term>().CountAsync();
 
-            if (!terms.Any(t => t.Title == "Term 1"))
-            {
-                await _connection.InsertAsync(new Term
-                {
-                    Title = "Term 1",
-                    StartDate = DateTime.Now,
-                    EndDate = DateTime.Now.AddMonths(3)
-                });
-            }
+            if (count > 0)
+                return; // ✅ already has data → do nothing
 
-            if (!terms.Any(t => t.Title == "Term 2"))
-            {
-                await _connection.InsertAsync(new Term
-                {
-                    Title = "Term 2",
-                    StartDate = DateTime.Now.AddMonths(4),
-                    EndDate = DateTime.Now.AddMonths(7)
-                });
-            }
-
-            if (!terms.Any(t => t.Title == "Term 3"))
-            {
-                await _connection.InsertAsync(new Term
-                {
-                    Title = "Term 3",
-                    StartDate = DateTime.Now.AddMonths(8),
-                    EndDate = DateTime.Now.AddMonths(11)
-                });
-            }
+            await _connection.InsertAllAsync(new List<Term>
+    {
+        new Term
+        {
+            Title = "Term 1",
+            StartDate = new DateTime(2026, 4, 5),
+            EndDate = new DateTime(2026, 7, 5)
+        },
+        new Term
+        {
+            Title = "Term 2",
+            StartDate = new DateTime(2026, 8, 5),
+            EndDate = new DateTime(2026, 11, 5)
+        },
+        new Term
+        {
+            Title = "Term 3",
+            StartDate = new DateTime(2026, 12, 5),
+            EndDate = new DateTime(2027, 3, 5)
         }
+        });
+        }
+
+        public async Task CreateTerm(Term term)
+        {
+            await _connection.InsertAsync(term);
+        }
+
+        public async Task UpdateTerm(Term term)
+        {
+            await _connection.UpdateAsync(term);
+        }
+
+        public async Task<Term> GetTermById(int id)
+        {
+            return await _connection.Table<Term>()
+                .Where(t => t.Id == id)
+                .FirstOrDefaultAsync();
+        }
+
     }
 
 

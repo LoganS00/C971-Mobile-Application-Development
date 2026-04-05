@@ -22,24 +22,28 @@
             Clicked="OnAddTermClicked" />
 
         <!-- 📋 Term List -->
-        <CollectionView x:Name="TermsList">
+        <CollectionView x:Name="TermsList"
+                SelectionMode="None">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
-                    <Frame BorderColor="Gray" Padding="10" Margin="5">
-                        <VerticalStackLayout>
+                    <Frame Padding="10" Margin="10" BorderColor="Gray" CornerRadius="10">
+                        <Grid ColumnDefinitions="*,Auto">
 
-                            <Label 
-                                Text="{Binding Title}" 
-                                FontSize="18"
-                                FontAttributes="Bold"/>
+                            <!-- LEFT SIDE (Term Info) -->
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Title}" FontSize="18" FontAttributes="Bold"/>
+                                <Label Text="{Binding StartDate, StringFormat='Start: {0:d}'}"/>
+                                <Label Text="{Binding EndDate, StringFormat='End: {0:d}'}"/>
+                            </VerticalStackLayout>
 
-                            <Label 
-                                Text="{Binding StartDate, StringFormat='Start: {0:d}'}"/>
-
-                            <Label 
-                                Text="{Binding EndDate, StringFormat='End: {0:d}'}"/>
-
-                        </VerticalStackLayout>
+                            <!-- RIGHT SIDE (PENCIL BUTTON) -->
+                            <ImageButton Grid.Column="1"
+                                 Source="edit.png"
+                                 WidthRequest="30"
+                                 HeightRequest="30"
+                                 Clicked="OnEditClicked"
+                                 CommandParameter="{Binding .}" />
+                        </Grid>
                     </Frame>
                 </DataTemplate>
             </CollectionView.ItemTemplate>

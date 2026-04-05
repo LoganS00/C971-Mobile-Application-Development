@@ -1,29 +1,53 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
+    x:Class="SchoolApp.Pages.TermDetailPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    x:Class="SchoolApp.Pages.TermDetailPage"
-    Title="Term Details">
+    Title="Edit Term">
 
-    <VerticalStackLayout Padding="20" Spacing="15">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
 
-        <!-- Title -->
-        <Entry 
-            Placeholder="Enter Term Title"
-            Text="{Binding Title}" />
+            <Frame BackgroundColor="#2196F3" CornerRadius="12" Padding="15">
+                <Label Text="Edit Term"
+               TextColor="White"
+               FontSize="18"
+               HorizontalOptions="Center"/>
+            </Frame>
+            
+            <!-- Title -->
+            <Label Text="Term Title" FontAttributes="Bold"/>
+            <Entry x:Name="TitleEntry"
+                   Placeholder="Enter term name"
+                   BackgroundColor="#F2F2F2"
+                   />
 
-        <!-- Start Date -->
-        <Label Text="Start Date"/>
-        <DatePicker Date="{Binding StartDate}" />
+            <!-- Start Date -->
+            <Label Text="Start Date" FontAttributes="Bold"/>
+            <DatePicker x:Name="StartDatePicker"
+                        BackgroundColor="#F2F2F2"/>
 
-        <!-- End Date -->
-        <Label Text="End Date"/>
-        <DatePicker Date="{Binding EndDate}" />
+            <!-- End Date -->
+            <Label Text="End Date" FontAttributes="Bold"/>
+            <DatePicker x:Name="EndDatePicker"
+                        BackgroundColor="#F2F2F2"/>
 
-        <!-- Buttons -->
-        <Button Text="Save" Clicked="OnSaveClicked"/>
-        <Button Text="Delete" Clicked="OnDeleteClicked"/>
+            <!-- Buttons -->
+            <HorizontalStackLayout Spacing="15">
 
-    </VerticalStackLayout>
+                <Button Text="Save"
+                        BackgroundColor="#4CAF50"
+                        TextColor="White"
+                        HorizontalOptions="FillAndExpand"
+                        Clicked="OnSaveClicked"/>
 
+                <Button Text="Delete"
+                        BackgroundColor="#F44336"
+                        TextColor="White"
+                        HorizontalOptions="FillAndExpand"
+                        Clicked="OnDeleteClicked"/>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

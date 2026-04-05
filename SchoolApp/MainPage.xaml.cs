@@ -12,16 +12,12 @@ public partial class MainPage : ContentPage
     public MainPage()
     {
         InitializeComponent();
-        _db = new LocalDBServices();
+        
         TermsList.ItemsSource = Terms;
 
-        LoadAndSeed();
+        _db = App.Database;
     }
 
-    private async void Seed()
-    {
-        await _db.SeedData();
-    }
 
     protected override async void OnAppearing()
     {
@@ -32,7 +28,7 @@ public partial class MainPage : ContentPage
     private async Task LoadTerms()
     {
         Terms.Clear();
-        var terms = await _db.GetTerms(); // we'll fix this next
+        var terms = await _db.GetTerms(); 
         foreach (var term in terms)
         {
             Terms.Add(term);
@@ -48,8 +44,7 @@ public partial class MainPage : ContentPage
 
         await Shell.Current.GoToAsync("TermDetailPage", true, new Dictionary<string, object>
     {
-        { "Term", selectedTerm }
-    });
+        { "Term", selectedTerm } });
 
         TermsList.SelectedItem = null;
     }
@@ -59,9 +54,17 @@ public partial class MainPage : ContentPage
         await Shell.Current.GoToAsync("TermDetailPage");
     }
 
-    private async void LoadAndSeed()
+    private async void OnEditClicked(object sender, EventArgs e)
     {
-        await _db.SeedData();   // adds test terms
-        await LoadTerms();      // loads into UI
+        var button = sender as ImageButton;
+        var term = button?.CommandParameter as Term;
+
+        if (term == null)
+        {
+            await DisplayAlert("Error", "Term not found", "OK");
+            return;
+        }
+
+        await Shell.Current.GoToAsync($"TermDetailPage?termId={term.Id}");
     }
 }
