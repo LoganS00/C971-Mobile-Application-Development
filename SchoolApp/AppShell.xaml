@@ -4,12 +4,19 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:SchoolApp"
-    Shell.FlyoutBehavior="Disabled"
-    Title="SchoolApp">
+    xmlns:pages="clr-namespace:SchoolApp.Pages"
+    Shell.FlyoutBehavior="Flyout">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <!--  Home -->
+    <FlyoutItem Title="Home">
+        <ShellContent
+            ContentTemplate="{DataTemplate local:MainPage}" />
+    </FlyoutItem>
+
+    <!--  Terms -->
+    <FlyoutItem Title="Terms">
+        <ShellContent
+            ContentTemplate="{DataTemplate pages:TermsPage}" />
+    </FlyoutItem>
 
 </Shell>

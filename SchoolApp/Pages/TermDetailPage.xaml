@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="SchoolApp.Pages.TermDetailPage"
+    Title="Term Details">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <!-- Title -->
+        <Entry 
+            Placeholder="Enter Term Title"
+            Text="{Binding Title}" />
+
+        <!-- Start Date -->
+        <Label Text="Start Date"/>
+        <DatePicker Date="{Binding StartDate}" />
+
+        <!-- End Date -->
+        <Label Text="End Date"/>
+        <DatePicker Date="{Binding EndDate}" />
+
+        <!-- Buttons -->
+        <Button Text="Save" Clicked="OnSaveClicked"/>
+        <Button Text="Delete" Clicked="OnDeleteClicked"/>
+
+    </VerticalStackLayout>
+
+</ContentPage>

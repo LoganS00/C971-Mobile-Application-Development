@@ -32,6 +32,30 @@ build_metadata.AdditionalFiles.ManifestResourceName = SchoolApp.MainPage.xaml
 build_metadata.AdditionalFiles.TargetPath = MainPage.xaml
 build_metadata.AdditionalFiles.RelativePath = MainPage.xaml
 
+[C:/Users/logan/OneDrive/Desktop/SCHOOL/Maui/VS/SchoolApp/Pages/AssessmentPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = SchoolApp.Pages.AssessmentPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\AssessmentPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\AssessmentPage.xaml
+
+[C:/Users/logan/OneDrive/Desktop/SCHOOL/Maui/VS/SchoolApp/Pages/CoursePage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = SchoolApp.Pages.CoursePage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\CoursePage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\CoursePage.xaml
+
+[C:/Users/logan/OneDrive/Desktop/SCHOOL/Maui/VS/SchoolApp/Pages/TermDetailPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = SchoolApp.Pages.TermDetailPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\TermDetailPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\TermDetailPage.xaml
+
+[C:/Users/logan/OneDrive/Desktop/SCHOOL/Maui/VS/SchoolApp/Pages/TermsPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = SchoolApp.Pages.TermsPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\TermsPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\TermsPage.xaml
+
 [C:/Users/logan/OneDrive/Desktop/SCHOOL/Maui/VS/SchoolApp/Resources/Styles/Colors.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = SchoolApp.Resources.Styles.Colors.xaml
