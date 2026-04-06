@@ -6,17 +6,20 @@
     Title="Course Details">
 
     <ScrollView>
-        <VerticalStackLayout Padding="20" Spacing="15">
+        <VerticalStackLayout Padding="20" Spacing="12">
 
-            <Label Text="Course Name"/>
+            <!-- TITLE -->
+            <Label Text="Course Title"/>
             <Entry x:Name="NameEntry"/>
 
+            <!-- DATES -->
             <Label Text="Start Date"/>
             <DatePicker x:Name="StartDatePicker"/>
 
             <Label Text="End Date"/>
             <DatePicker x:Name="EndDatePicker"/>
 
+            <!-- STATUS -->
             <Label Text="Status"/>
             <Picker x:Name="StatusPicker">
                 <Picker.Items>
@@ -27,7 +30,19 @@
                 </Picker.Items>
             </Picker>
 
+            <!-- INSTRUCTOR -->
+            <Label Text="Instructor Name"/>
+            <Entry x:Name="InstructorNameEntry"/>
+
+            <Label Text="Instructor Phone"/>
+            <Entry x:Name="InstructorPhoneEntry" Keyboard="Telephone"/>
+
+            <Label Text="Instructor Email"/>
+            <Entry x:Name="InstructorEmailEntry" Keyboard="Email"/>
+
+            <!-- BUTTONS -->
             <HorizontalStackLayout Spacing="10">
+
                 <Button Text="Save"
                         BackgroundColor="Green"
                         TextColor="White"
@@ -37,6 +52,7 @@
                         BackgroundColor="Red"
                         TextColor="White"
                         Clicked="OnDeleteClicked"/>
+
             </HorizontalStackLayout>
 
         </VerticalStackLayout>

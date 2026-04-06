@@ -141,4 +141,15 @@ public partial class TermDetailPage : ContentPage
 
         await Shell.Current.GoToAsync($"CourseDetailPage?termId={_term.Id}");
     }
+
+    private async void OnEditCourseClicked(object sender, EventArgs e)
+    {
+        var button = sender as Button;
+        var course = button?.CommandParameter as Course;
+
+        if (course == null)
+            return;
+
+        await Shell.Current.GoToAsync($"CourseDetailPage?courseId={course.Id}&termId={_term.Id}");
+    }
 }

@@ -29,19 +29,44 @@
 
             <!-- Courses Section -->
             <Label Text="Courses" FontSize="18" FontAttributes="Bold"/>
-
+             
             <Button Text="Add Course" Clicked="OnAddCourseClicked"/>
 
             <CollectionView x:Name="CoursesList">
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Frame BorderColor="Gray" Padding="10" Margin="5">
-                            <VerticalStackLayout>
-                                <Label Text="{Binding Name}" FontAttributes="Bold"/>
-                                <Label Text="{Binding StartDate, StringFormat='Start: {0:d}'}"/>
-                                <Label Text="{Binding EndDate, StringFormat='End: {0:d}'}"/>
-                                <Label Text="{Binding Status}"/>
-                            </VerticalStackLayout>
+
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <!-- LEFT SIDE: FULL COURSE INFO -->
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+
+                                    <Label Text="{Binding Name}" 
+                               FontAttributes="Bold" 
+                               FontSize="16"/>
+
+                                    <Label Text="{Binding StartDate, StringFormat='Start: {0:d}'}"/>
+                                    <Label Text="{Binding EndDate, StringFormat='End: {0:d}'}"/>
+
+                                    <Label Text="{Binding Status}" 
+                               TextColor="Gray"/>
+
+                                    <!-- INSTRUCTOR INFO -->
+                                    <Label Text="{Binding InstructorName}" FontSize="12"/>
+                                    <Label Text="{Binding InstructorPhone}" FontSize="12"/>
+                                    <Label Text="{Binding InstructorEmail}" FontSize="12"/>
+
+                                </VerticalStackLayout>
+
+                                <!-- RIGHT SIDE: EDIT BUTTON -->
+                                <Button Grid.Column="1"
+                            Text="✏️"
+                            Clicked="OnEditCourseClicked"
+                            CommandParameter="{Binding .}" />
+
+                            </Grid>
+
                         </Frame>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>

@@ -137,7 +137,12 @@ namespace SchoolApp
             await _connection.DeleteAsync(course);
         }
 
-        
+        public async Task<Course> GetCourseById(int id)
+        {
+            return await _connection.Table<Course>()
+                .Where(c => c.Id == id)
+                .FirstOrDefaultAsync();
+        }
 
     }
 
