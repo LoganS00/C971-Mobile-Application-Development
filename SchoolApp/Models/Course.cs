@@ -21,9 +21,21 @@ namespace SchoolApp.Models
 
         public string Status {  get; set; }
 
+
         public string InstructorName { get; set; }
         public string InstructorPhone { get; set; }
         public string InstructorEmail { get; set; }
+
+        public DateTime DueDate { get; set; }
+
+        public string Notes { get; set; }
+
+        // alerts
+        public bool NotifyStart { get; set; }
+        public bool NotifyEnd { get; set; }
+
+        [Ignore]
+        public List<Assessment> Assessments { get; set; }
 
     }
 }

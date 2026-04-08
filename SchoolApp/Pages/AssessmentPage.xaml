@@ -1,12 +1,76 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="SchoolApp.Pages.AssessmentPage"
-             Title="AssessmentPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+<ContentPage
+    x:Class="SchoolApp.Pages.AssessmentPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Assessment">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- HEADER -->
+            <Frame BackgroundColor="#673AB7"
+                   CornerRadius="12"
+                   Padding="15">
+                <Label Text="Assessment Details"
+                       TextColor="White"
+                       FontSize="18"
+                       HorizontalOptions="Center"/>
+            </Frame>
+
+            <!-- TITLE -->
+            <Label Text="Assessment Title"
+                   FontAttributes="Bold"/>
+            <Entry x:Name="TitleEntry"
+                   Placeholder="Enter title"
+                   BackgroundColor="#F2F2F2"/>
+
+            <!-- TYPE -->
+            <Label Text="Assessment Type"
+                   FontAttributes="Bold"/>
+            <Picker x:Name="TypePicker"
+                    Title="Select Type"
+                    BackgroundColor="#F2F2F2">
+                <Picker.Items>
+                    <x:String>Objective</x:String>
+                    <x:String>Performance</x:String>
+                </Picker.Items>
+            </Picker>
+
+            <!-- DUE DATE -->
+            <Label Text="Due Date"
+                   FontAttributes="Bold"/>
+            <DatePicker x:Name="DueDatePicker"
+                        BackgroundColor="#F2F2F2"/>
+
+            <!-- NOTIFICATIONS -->
+            <Label Text="Notifications"
+                   FontAttributes="Bold"
+                   Margin="0,10,0,0"/>
+
+            <HorizontalStackLayout>
+                <Switch x:Name="NotifySwitch"/>
+                <Label Text="Notify on Due Date"
+                       VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+
+            <!-- BUTTONS -->
+            <HorizontalStackLayout Spacing="15" Margin="0,20,0,0">
+
+                <Button Text="Save"
+                        BackgroundColor="#4CAF50"
+                        TextColor="White"
+                        HorizontalOptions="FillAndExpand"
+                        Clicked="OnSaveClicked"/>
+
+                <Button Text="Delete"
+                        BackgroundColor="#F44336"
+                        TextColor="White"
+                        HorizontalOptions="FillAndExpand"
+                        Clicked="OnDeleteClicked"/>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
 </ContentPage>

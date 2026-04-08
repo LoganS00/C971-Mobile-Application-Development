@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SQLite;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,7 +7,19 @@ using System.Threading.Tasks;
 
 namespace SchoolApp.Models
 {
-    class Assessment
+    public class Assessment
     {
+        [PrimaryKey, AutoIncrement]
+        public int Id { get; set; }
+
+        public int CourseId { get; set; }
+
+        public string Name { get; set; }
+
+        public string Type { get; set; } // "Objective" or "Performance"
+
+        public DateTime DueDate { get; set; }
+
+        public string Title { get; set; }
     }
 }

@@ -20,6 +20,7 @@ namespace SchoolApp
             _connection = new SQLiteAsyncConnection(Path.Combine(FileSystem.AppDataDirectory, DB_Name));
             _connection.CreateTableAsync<Term>().Wait();
             _connection.CreateTableAsync<Course>().Wait();
+            _connection.CreateTableAsync<Assessment>().Wait();
 
 
         }
@@ -73,7 +74,7 @@ namespace SchoolApp
             var count = await _connection.Table<Term>().CountAsync();
 
             if (count > 0)
-                return; // ✅ already has data → do nothing
+                return; // already has data → do nothing
 
             await _connection.InsertAllAsync(new List<Term>
     {
@@ -143,6 +144,45 @@ namespace SchoolApp
                 .Where(c => c.Id == id)
                 .FirstOrDefaultAsync();
         }
+
+        public async Task<List<Assessment>> GetAssessmentsByCourse(int courseId)
+        {
+            return await _connection.Table<Assessment>()
+                .Where(a => a.CourseId == courseId)
+                .ToListAsync();
+        }
+
+        public async Task SaveAssessment(Assessment a)
+        {
+            if (a.Id == 0)
+                await _connection.InsertAsync(a);
+            else
+                await _connection.UpdateAsync(a);
+        }
+
+        public async Task DeleteAssessment(Assessment a)
+        {
+            await _connection.DeleteAsync(a);
+        }
+
+        public async Task<Assessment> GetAssessmentById(int id)
+        {
+            return await _connection.Table<Assessment>()
+                .Where(a => a.Id == id)
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task CreateAssessment(Assessment assessment)
+        {
+            await _connection.InsertAsync(assessment);
+        }
+
+        public async Task UpdateAssessment(Assessment assessment)
+        {
+            await _connection.UpdateAsync(assessment);
+        }
+
+        
 
     }
 

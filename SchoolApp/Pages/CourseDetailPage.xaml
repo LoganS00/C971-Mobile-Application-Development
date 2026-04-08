@@ -8,19 +8,20 @@
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="12">
 
-            <!-- TITLE -->
-            <Label Text="Course Title"/>
+            <!-- COURSE TITLE -->
+            <Label Text="Course Title" FontAttributes="Bold"/>
             <Entry x:Name="NameEntry"/>
 
             <!-- DATES -->
-            <Label Text="Start Date"/>
+            <Label Text="Start Date" FontAttributes="Bold"/>
             <DatePicker x:Name="StartDatePicker"/>
 
-            <Label Text="End Date"/>
+            <Label Text="End Date" FontAttributes="Bold"/>
             <DatePicker x:Name="EndDatePicker"/>
 
+
             <!-- STATUS -->
-            <Label Text="Status"/>
+            <Label Text="Status" FontAttributes="Bold"/>
             <Picker x:Name="StatusPicker">
                 <Picker.Items>
                     <x:String>Planned</x:String>
@@ -30,15 +31,74 @@
                 </Picker.Items>
             </Picker>
 
-            <!-- INSTRUCTOR -->
-            <Label Text="Instructor Name"/>
+            <!-- INSTRUCTOR INFO -->
+            <Label Text="Instructor Name" FontAttributes="Bold"/>
             <Entry x:Name="InstructorNameEntry"/>
 
-            <Label Text="Instructor Phone"/>
+            <Label Text="Instructor Phone" FontAttributes="Bold"/>
             <Entry x:Name="InstructorPhoneEntry" Keyboard="Telephone"/>
 
-            <Label Text="Instructor Email"/>
+            <Label Text="Instructor Email" FontAttributes="Bold"/>
             <Entry x:Name="InstructorEmailEntry" Keyboard="Email"/>
+
+            <!-- NOTES -->
+            <Label Text="Notes" FontAttributes="Bold"/>
+            <Editor x:Name="NotesEditor" HeightRequest="100"/>
+
+            <!-- SHARE NOTES -->
+            <Button Text="Share Notes"
+                    BackgroundColor="#2196F3"
+                    TextColor="White"
+                    Clicked="OnShareClicked"/>
+
+            <!-- NOTIFICATIONS -->
+            <Label Text="Notifications" FontAttributes="Bold"/>
+
+            <HorizontalStackLayout>
+                <Switch x:Name="StartNotifySwitch"/>
+                <Label Text="Notify on Start Date" VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout>
+                <Switch x:Name="EndNotifySwitch"/>
+                <Label Text="Notify on End Date" VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+
+            <!-- ASSESSMENTS -->
+            <Label Text="Assessments" FontAttributes="Bold" FontSize="16"/>
+
+            <Button Text="Add Assessment"
+                    BackgroundColor="#673AB7"
+                    TextColor="White"
+                    Clicked="OnAddAssessmentClicked"/>
+            
+            
+            
+            
+            <CollectionView ItemsSource="{Binding Assessments}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+
+                        <Frame BorderColor="Gray" Padding="10" Margin="5">
+
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Type}" FontAttributes="Bold"/>
+                                    <Label Text="{Binding DueDate, StringFormat='Due: {0:d}'}"/>
+                                </VerticalStackLayout>
+
+                                <!--  EDIT BUTTON -->
+                                <Button Text="✏️"
+                            Grid.Column="1"
+                            Clicked="OnEditAssessmentClicked"/>
+                            </Grid>
+
+                        </Frame>
+
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
 
             <!-- BUTTONS -->
             <HorizontalStackLayout Spacing="10">
@@ -46,11 +106,13 @@
                 <Button Text="Save"
                         BackgroundColor="Green"
                         TextColor="White"
+                        HorizontalOptions="FillAndExpand"
                         Clicked="OnSaveClicked"/>
 
                 <Button Text="Delete"
                         BackgroundColor="Red"
                         TextColor="White"
+                        HorizontalOptions="FillAndExpand"
                         Clicked="OnDeleteClicked"/>
 
             </HorizontalStackLayout>

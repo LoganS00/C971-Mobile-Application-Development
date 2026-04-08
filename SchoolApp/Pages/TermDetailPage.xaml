@@ -27,6 +27,11 @@
             <DatePicker x:Name="StartDatePicker"
             BackgroundColor="#F2F2F2"/>
 
+            <!-- End Date -->
+            <Label Text="End Date" FontAttributes="Bold"/>
+            <DatePicker x:Name="EndDatePicker"
+            BackgroundColor="#F2F2F2"/>
+
             <!-- Courses Section -->
             <Label Text="Courses" FontSize="18" FontAttributes="Bold"/>
              
@@ -72,10 +77,7 @@
                 </CollectionView.ItemTemplate>
             </CollectionView>
 
-            <!-- End Date -->
-            <Label Text="End Date" FontAttributes="Bold"/>
-            <DatePicker x:Name="EndDatePicker"
-            BackgroundColor="#F2F2F2"/>
+            
 
             <!-- Buttons -->
             <HorizontalStackLayout Spacing="15">
