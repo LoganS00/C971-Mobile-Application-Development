@@ -50,6 +50,7 @@ public partial class AssessmentPage : ContentPage
         // LOAD INTO UI
         TitleEntry.Text = _assessment.Title;
         DueDatePicker.Date = _assessment.DueDate;
+        StartDatePicker.Date = _assessment.StartDate;
 
         if (!string.IsNullOrEmpty(_assessment.Type))
             TypePicker.SelectedItem = _assessment.Type;
@@ -98,6 +99,7 @@ public partial class AssessmentPage : ContentPage
         _assessment.Type = selectedType;
         _assessment.DueDate = DueDatePicker.Date;
         _assessment.CourseId = _courseId;
+        _assessment.StartDate = StartDatePicker.Date;
 
         // SAVE
         if (_assessment.Id == 0)
@@ -121,6 +123,22 @@ public partial class AssessmentPage : ContentPage
             };
 
             await LocalNotificationCenter.Current.Show(request);
+        }
+
+        if (StartNotifySwitch.IsToggled)
+        {
+            var startRequest = new NotificationRequest
+            {
+                NotificationId = _assessment.Id + 1000, // unique id
+                Title = "Assessment Starting",
+                Description = $"{_assessment.Title} starts today!",
+                Schedule = new NotificationRequestSchedule
+                {
+                    NotifyTime = _assessment.StartDate
+                }
+            };
+
+            await LocalNotificationCenter.Current.Show(startRequest);
         }
     }
 

@@ -19,6 +19,7 @@ namespace SchoolApp.Models
         public string Type { get; set; } // "Objective" or "Performance"
 
         public DateTime DueDate { get; set; }
+        public DateTime StartDate { get; set; }
 
         public string Title { get; set; }
     }
